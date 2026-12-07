@@ -18,7 +18,10 @@ const DYNAMIC_CACHE_NAME = "openreel-dynamic-v2";
  * Static assets to cache on install
  * These are the core application files needed for offline functionality
  */
-const STATIC_ASSETS = ["/", "/index.html", "/manifest.json"];
+// The app may be served from a sub-path (for example GitHub Pages: /<repository>/), so every
+// path is resolved against the directory this worker was served from.
+const BASE_PATH = new URL("./", self.location.href).pathname;
+const STATIC_ASSETS = [BASE_PATH, `${BASE_PATH}index.html`, `${BASE_PATH}manifest.json`];
 
 /**
  * Patterns for assets that should be cached dynamically
@@ -193,7 +196,7 @@ self.addEventListener("fetch", (event) => {
               return cachedResponse;
             }
             // Fall back to index.html for SPA routing
-            return caches.match("/index.html");
+            return caches.match(`${BASE_PATH}index.html`);
           });
         })
     );

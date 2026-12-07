@@ -29,8 +29,10 @@ const FONT_CACHE = new Map<string, Font>();
 const FONT_LOADING = new Map<string, Promise<Font>>();
 const FONT_READY_CALLBACKS = new Map<string, Set<() => void>>();
 
-const DEFAULT_3D_FONT_URL = "/fonts/helvetiker_regular.typeface.json";
-const DEFAULT_3D_BOLD_FONT_URL = "/fonts/helvetiker_bold.typeface.json";
+// Public assets follow the bundler's base path so sub-path deployments (GitHub Pages) find them.
+const PUBLIC_BASE = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/";
+const DEFAULT_3D_FONT_URL = `${PUBLIC_BASE}fonts/helvetiker_regular.typeface.json`;
+const DEFAULT_3D_BOLD_FONT_URL = `${PUBLIC_BASE}fonts/helvetiker_bold.typeface.json`;
 const TEXT_GEOMETRY_CACHE_ENTRIES = 32;
 const TEXT_GEOMETRY_CACHE_BYTES = 16 * 1024 * 1024;
 
