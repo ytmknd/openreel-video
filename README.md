@@ -1,6 +1,6 @@
 # OpenReel Video
 
-**[English](README.md) | [简体中文](README.zh-CN.md)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)**
 
 > **The open source CapCut alternative. Professional video editing in your browser. No uploads. No installs. 100% open source.**
 
@@ -10,7 +10,7 @@ OpenReel Video is a fully-featured browser-based video editor that runs entirely
 
 While we sort out the OpenReel domain, please use the [Cloudflare editor](https://openreel-3pq.pages.dev/), the [OpenReel website on Cloudflare](https://open-reel.niiyeboah1996.workers.dev/), and [GitHub Releases for macOS, Windows, and Linux downloads](https://github.com/Augani/openreel-video/releases/latest).
 
-Choose the editor language in **Project settings → Editor → Language**. Czech, English, French, Simplified Chinese, Turkish and Vietnamese cover the full interface message catalog across Video, Image, Studio and the desktop editor. To help translate or review editing terms, see the [translation guide](CONTRIBUTING.md#-translation).
+Choose the editor language in **Project settings → Editor → Language**. Czech, English, French, Japanese, Simplified Chinese, Turkish and Vietnamese cover the full interface message catalog across Video, Image, Studio and the desktop editor. To help translate or review editing terms, see the [translation guide](CONTRIBUTING.md#-translation).
 
 ![OpenReel Editor](https://img.shields.io/badge/Lines%20of%20Code-130k+-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Status](https://img.shields.io/badge/Status-Beta-orange) ![Open Source](https://img.shields.io/badge/Open%20Source-100%25-brightgreen) [![Sponsor Augani](https://img.shields.io/github/sponsors/Augani?logo=githubsponsors&label=Sponsor&color=EA4AAA)](https://github.com/sponsors/Augani)
 

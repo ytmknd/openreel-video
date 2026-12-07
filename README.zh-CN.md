@@ -4,7 +4,7 @@
 
 OpenReel Video 是一款完全在客户端运行的浏览器视频编辑器：解码、合成、预览和导出都在你的设备上完成，不依赖昂贵的软件或云端转码。仓库同时包含 Electron 桌面端，以及 Studio（效果/滤镜/模板创作）、Image（图片编辑）和 Cloud（市场与协作）等应用。
 
-**[在线编辑器](https://openreel-3pq.pages.dev/)** | **[桌面版下载](https://github.com/Augani/openreel-video/releases/latest)** | **[Android 安装包](https://github.com/Augani/openreel-video/releases/tag/android-v1.0.19)** | **[English](README.md)** | **[贡献指南](CONTRIBUTING.md)** | **[讨论区](https://github.com/Augani/openreel-video/discussions)** | **[Twitter](https://x.com/python_xi)**
+**[在线编辑器](https://openreel-3pq.pages.dev/)** | **[桌面版下载](https://github.com/Augani/openreel-video/releases/latest)** | **[Android 安装包](https://github.com/Augani/openreel-video/releases/tag/android-v1.0.19)** | **[English](README.md)** | **[日本語](README.ja.md)** | **[贡献指南](CONTRIBUTING.md)** | **[讨论区](https://github.com/Augani/openreel-video/discussions)** | **[Twitter](https://x.com/python_xi)**
 
 我们正在恢复 OpenReel 的常用域名。在此期间，请通过 [Cloudflare 临时网站](https://open-reel.niiyeboah1996.workers.dev/)访问 OpenReel，或使用上方的编辑器和下载链接。[域名恢复进展](https://github.com/Augani/openreel-video/issues/149)
 
@@ -231,7 +231,7 @@ openreel-video/
 
 ## 界面语言
 
-界面默认跟随系统语言。视频、图像、Studio 和桌面编辑器的界面消息现已全部支持英语、简体中文、捷克语、法语、土耳其语和越南语。
+界面默认跟随系统语言。视频、图像、Studio 和桌面编辑器的界面消息现已全部支持英语、简体中文、日语、捷克语、法语、土耳其语和越南语。
 
 - **Web / 桌面端**：打开「项目设置」，在「Editor」区域的「语言」菜单中选择需要的语言
 - **Studio / Image**：语言设置入口与各自的应用设置

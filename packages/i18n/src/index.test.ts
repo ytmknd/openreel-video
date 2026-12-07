@@ -16,7 +16,7 @@ beforeEach(() => {
   initLanguage({ storage: memoryStorage(), systemLanguages: ["en-US"] });
 });
 
-it.each([["cs-CZ", "cs"], ["fr-CA", "fr"], ["tr-TR", "tr"], ["vi-VN", "vi"]] as const)(
+it.each([["cs-CZ", "cs"], ["fr-CA", "fr"], ["ja-JP", "ja"], ["tr-TR", "tr"], ["vi-VN", "vi"]] as const)(
   "resolves the regional language %s",
   (regional, locale) => expect(resolveLocale("system", [regional])).toBe(locale),
 );
