@@ -1,0 +1,89 @@
+name: GitHub Pages
+
+# Builds the browser editor and publishes it with GitHub Pages.
+# Enable it once in the repository: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# A project site is served from /<repository>/; a <owner>.github.io repository or a custom domain
+# is served from the root. Set the PAGES_BASE_PATH repository variable to override the base path
+# (for example "/" when a custom domain points at a project site).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve base path
+        id: base
+        env:
+          OVERRIDE: ${{ vars.PAGES_BASE_PATH }}
+          REPOSITORY: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ -n "$OVERRIDE" ]; then
+            base="$OVERRIDE"
+          elif [ "$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')" = "$(echo "$OWNER" | tr '[:upper:]' '[:lower:]').github.io" ]; then
+            base="/"
+          else
+            base="/$REPOSITORY/"
+          fi
+          echo "path=$base" >> "$GITHUB_OUTPUT"
+          echo "Base path: $base"
+
+      - name: Build
+        env:
+          OPENREEL_BASE_PATH: ${{ steps.base.outputs.path }}
+        run: pnpm build
+
+      # GitHub Pages has no rewrite rules or custom headers: serve index.html for unknown paths,
+      # drop the Cloudflare-only _headers/_redirects files and turn off Jekyll processing.
+      - name: Prepare static site
+        working-directory: apps/web/dist
+        run: |
+          cp index.html 404.html
+          rm -f _headers _redirects
+          touch .nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -9,6 +9,17 @@ import { ortRuntimePlugin } from "./vite-plugins/ort-runtime";
 const isDesktop = process.env.OPENREEL_DESKTOP === "1";
 
 /**
+ * Web builds are served from the site root by default. Static hosts that serve the app from a sub-path
+ * (GitHub Pages project sites live under /<repository>/) set OPENREEL_BASE_PATH, e.g. "/openreel-video/".
+ */
+function webBasePath(): string {
+  const raw = process.env.OPENREEL_BASE_PATH?.trim();
+  if (!raw) return "/";
+  const withLeading = raw.startsWith("/") ? raw : `/${raw}`;
+  return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
+}
+
+/**
  * Desktop: the small @openreel/ui components the welcome entry does not use (dialog, dropdown-menu, tabs, slider, toggle, card,
  * input, ...) are shared by the editor and by lazy panels. Each is tiny, so Rollup folded every one into whichever lazy chunk
  * it fell next to (the collaboration session, the watch-folder panel, the plugin manager, the tour, the AI connection status),
@@ -41,7 +52,7 @@ function desktopHtmlPlugin() {
 }
 
 export default defineConfig({
-  base: isDesktop ? "./" : "/",
+  base: isDesktop ? "./" : webBasePath(),
   plugins: [react(), desktopHtmlPlugin(), stripFfmpegPlugin(isDesktop), pruneFontsPlugin(isDesktop), desktopPreloadPlugin(isDesktop), ortRuntimePlugin()],
   assetsInclude: ["**/*.wasm"],
   resolve: {

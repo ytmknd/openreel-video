@@ -126,6 +126,17 @@ pnpm build
 pnpm preview
 ```
 
+### Host on GitHub Pages
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds the browser editor and publishes it on every push to `main`.
+
+1. In your repository (or fork), open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main`, or run the **GitHub Pages** workflow manually from the **Actions** tab.
+
+A project site is served from `https://<owner>.github.io/<repository>/`. To build for another sub-path, set `OPENREEL_BASE_PATH` (for example `OPENREEL_BASE_PATH=/openreel-video/ pnpm build`), or set the `PAGES_BASE_PATH` repository variable for the workflow.
+
+GitHub Pages cannot send the cross-origin isolation headers (`COOP`/`COEP`). The editor still runs, but the video stabilizer falls back to its single-threaded engine and memory measurement is turned off. The API proxy used by some hosted AI features is not available on a static host.
+
 ---
 
 ## Browser Requirements
