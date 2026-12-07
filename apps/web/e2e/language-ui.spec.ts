@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const languages = [
   { locale: "zh-CN", file: "文件", settingsMenu: "设置与 API 密钥…", settings: "设置", exportMenu: "导出…", exportTitle: "导出" },
+  { locale: "ja", file: "ファイル", settingsMenu: "設定と API キー…", settings: "設定", exportMenu: "書き出し…", exportTitle: "書き出し" },
   { locale: "fr", file: "Fichier", settingsMenu: "Paramètres et clés API…", settings: "Paramètres", exportMenu: "Exporter…", exportTitle: "Exporter" },
   { locale: "cs", file: "Soubor", settingsMenu: "Nastavení a klíče API…", settings: "Nastavení", exportMenu: "Exportovat…", exportTitle: "Exportovat" },
   { locale: "tr", file: "Dosya", settingsMenu: "Ayarlar ve API anahtarları…", settings: "Ayarlar", exportMenu: "Dışa aktar…", exportTitle: "Dışa aktar" },
