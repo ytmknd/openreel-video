@@ -6,7 +6,7 @@
 
 OpenReel Video is a fully-featured browser-based video editor that runs entirely client-side. Built with React, TypeScript, WebCodecs, and WebGPU for professional-grade video editing without the need for expensive software or cloud processing.
 
-**[Open the editor](https://openreel-3pq.pages.dev/)** | **[Desktop downloads](https://github.com/Augani/openreel-video/releases/latest)** | **[Android APK](https://github.com/Augani/openreel-video/releases/tag/android-v1.0.19)** | **[Documentation](CONTRIBUTING.md)** | **[Discussions](https://github.com/Augani/openreel-video/discussions)** | **[Twitter](https://x.com/python_xi)**
+**[Open the editor](https://openreel-3pq.pages.dev/)** | **[GitHub Pages version](https://ytmknd.github.io/openreel-video/)** | **[Desktop downloads](https://github.com/Augani/openreel-video/releases/latest)** | **[Android APK](https://github.com/Augani/openreel-video/releases/tag/android-v1.0.19)** | **[Documentation](CONTRIBUTING.md)** | **[Discussions](https://github.com/Augani/openreel-video/discussions)** | **[Twitter](https://x.com/python_xi)**
 
 While we sort out the OpenReel domain, please use the [Cloudflare editor](https://openreel-3pq.pages.dev/), the [OpenReel website on Cloudflare](https://open-reel.niiyeboah1996.workers.dev/), and [GitHub Releases for macOS, Windows, and Linux downloads](https://github.com/Augani/openreel-video/releases/latest).
 
@@ -125,6 +125,17 @@ pnpm dev
 pnpm build
 pnpm preview
 ```
+
+### Host on GitHub Pages
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds the browser editor and publishes it on every push to `main`.
+
+1. In your repository (or fork), open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main`, or run the **GitHub Pages** workflow manually from the **Actions** tab.
+
+A project site is served from `https://<owner>.github.io/<repository>/`. To build for another sub-path, set `OPENREEL_BASE_PATH` (for example `OPENREEL_BASE_PATH=/openreel-video/ pnpm build`), or set the `PAGES_BASE_PATH` repository variable for the workflow.
+
+GitHub Pages cannot send the cross-origin isolation headers (`COOP`/`COEP`). The editor still runs, but the video stabilizer falls back to its single-threaded engine and memory measurement is turned off. The API proxy used by some hosted AI features is not available on a static host.
 
 ---
 
