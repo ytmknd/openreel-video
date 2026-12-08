@@ -52,6 +52,7 @@ import { cn } from "@openreel/ui";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@openreel/ui";
 import { useProjectStore } from "../../stores/project-store";
 import { useTimelineStore, ZOOM_PRESETS } from "../../stores/timeline-store";
+import { formatZoom, sliderToZoom, zoomSliderProps, zoomToSlider } from "./timeline/zoom-slider";
 import { useCompactEditor } from "../../hooks/useCompactEditor";
 import { usePhoneEditor } from "../../hooks/usePhoneEditor";
 import { usePhoneTimeline } from "./mobile/usePhoneTimeline";
@@ -291,6 +292,8 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
     zoomIn,
     zoomOut,
     setZoom,
+    minPixelsPerSecond,
+    updateZoomFloor,
     trackHeight,
     trackHeights,
     setTrackHeight,
@@ -309,6 +312,8 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
     zoomIn: state.zoomIn,
     zoomOut: state.zoomOut,
     setZoom: state.setZoom,
+    minPixelsPerSecond: state.minPixelsPerSecond,
+    updateZoomFloor: state.updateZoomFloor,
     trackHeight: state.trackHeight,
     trackHeights: state.trackHeights,
     setTrackHeight: state.setTrackHeight,
@@ -606,7 +611,7 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
         const timeAtCursor = (pointerX + el.scrollLeft - inset) / pps;
         const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
         const next = Math.max(
-          ZOOM_PRESETS.MIN,
+          useTimelineStore.getState().minPixelsPerSecond,
           Math.min(ZOOM_PRESETS.MAX, pps * factor),
         );
         if (next === pps) return;
@@ -674,6 +679,11 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [setViewportDimensions,headerWidth]);
+
+  // A long timeline lowers the zoom-out limit until the whole sequence fits the view.
+  useEffect(() => {
+    updateZoomFloor(timelineDuration);
+  }, [timelineDuration, viewportWidth, updateZoomFloor]);
 
   // Latest sources for the selection handler, read at click time: depending on `tracks` here would
   // hand every memoised clip a new `onSelect` on each commit and re-render them all.
@@ -1407,12 +1417,10 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
             </TLTool>
             <Slider
               aria-label={t("Advanced timeline zoom")}
-              aria-valuetext={t("{value} pixels per second", { value: Math.round(pixelsPerSecond) })}
-              min={ZOOM_PRESETS.MIN}
-              max={ZOOM_PRESETS.MAX}
-              step={1}
-              value={[pixelsPerSecond]}
-              onValueChange={([value]) => setZoom(value)}
+              aria-valuetext={t("{value} pixels per second", { value: formatZoom(pixelsPerSecond) })}
+              {...zoomSliderProps(minPixelsPerSecond)}
+              value={[zoomToSlider(pixelsPerSecond)]}
+              onValueChange={([value]) => setZoom(sliderToZoom(value))}
               className="workspace-timeline-advanced-zoom"
             />
             <TLTool onClick={zoomIn} title={t("Zoom in")}>
@@ -1483,7 +1491,7 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
         </ShadcnPopover>
         <RenderCacheControls />
         <div className="workspace-timeline-summary">{t("{count} tracks ·", { count: tracks.length })} {project.timeline.duration > 0 ? t("{count} clips", { count: tracks.reduce((sum,track) => sum+track.clips.length,0)+(project.textClips?.length??0)+(project.shapeClips?.length??0)+(project.svgClips?.length??0)+(project.stickerClips?.length??0) }) : t("empty")}</div>
-        <Slider aria-label={t("Timeline zoom")} className="workspace-timeline-zoom" min={ZOOM_PRESETS.MIN} max={ZOOM_PRESETS.MAX} value={[pixelsPerSecond]} onValueChange={([value]) => setZoom(value)} />
+        <Slider aria-label={t("Timeline zoom")} aria-valuetext={t("{value} pixels per second", { value: formatZoom(pixelsPerSecond) })} className="workspace-timeline-zoom" {...zoomSliderProps(minPixelsPerSecond)} value={[zoomToSlider(pixelsPerSecond)]} onValueChange={([value]) => setZoom(sliderToZoom(value))} />
       </div>
   );
 
