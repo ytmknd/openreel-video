@@ -131,7 +131,7 @@ pnpm preview
 The [GitHub Pages workflow](.github/workflows/pages.yml) builds the browser editor and publishes it on every push to `main`.
 
 1. In your repository (or fork), open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push to `main`, or run the **GitHub Pages** workflow manually from the **Actions** tab.
+2. Push to `main`, or run the **GitHub Pages** workflow manually from the **Actions** tab. Forks deploy on every push; in this repository set the `ENABLE_GITHUB_PAGES` repository variable to `true` for that.
 
 A project site is served from `https://<owner>.github.io/<repository>/`. To build for another sub-path, set `OPENREEL_BASE_PATH` (for example `OPENREEL_BASE_PATH=/openreel-video/ pnpm build`), or set the `PAGES_BASE_PATH` repository variable for the workflow.
 

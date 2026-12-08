@@ -5,6 +5,9 @@ name: GitHub Pages
 # A project site is served from /<repository>/; a <owner>.github.io repository or a custom domain
 # is served from the root. Set the PAGES_BASE_PATH repository variable to override the base path
 # (for example "/" when a custom domain points at a project site).
+#
+# Pushes deploy automatically in forks. This repository publishes the web app elsewhere, so here a push
+# deploys only when the ENABLE_GITHUB_PAGES repository variable is "true"; manual runs always deploy.
 
 on:
   push:
@@ -23,6 +26,7 @@ concurrency:
 jobs:
   build:
     name: Build
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.fork || vars.ENABLE_GITHUB_PAGES == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
