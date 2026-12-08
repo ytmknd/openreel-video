@@ -3,7 +3,7 @@ import { initLanguage } from "./index";
 import { loadDictionary, translate, translateNow } from "./translate";
 
 beforeAll(async () => {
-  await Promise.all((["zh-CN", "vi", "tr", "fr", "cs"] as const).map(loadDictionary));
+  await Promise.all((["zh-CN", "ja", "vi", "tr", "fr", "cs"] as const).map(loadDictionary));
 });
 
 describe("translate", () => {
@@ -20,6 +20,7 @@ describe("translate", () => {
   it.each([
     ["fr", "Annuler", "Écraser"],
     ["cs", "Zpět", "Přepsat"],
+    ["ja", "取り消し", "上書き"],
     ["tr", "Geri al", "Üzerine yaz"],
     ["vi", "Hoàn tác", "Ghi đè"],
   ] as const)("uses editing terms in %s", (locale, undo, overwrite) => {
