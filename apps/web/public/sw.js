@@ -177,10 +177,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // For navigation requests (HTML pages), use network-first strategy
+  // For navigation requests (HTML pages), use network-first strategy. "no-cache" revalidates with the
+  // server instead of reusing the browser's HTTP cache: static hosts such as GitHub Pages send
+  // max-age=600, which would otherwise keep serving the previous deployment for up to ten minutes.
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           // Cache the response for offline use
           const responseClone = response.clone();
