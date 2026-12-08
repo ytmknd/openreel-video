@@ -44,6 +44,28 @@ export const ZOOM_PRESETS = {
   MAX: 500,
 } as const;
 
+/** The lowest zoom any timeline may reach, so even a 100-hour sequence still fits. */
+export const ZOOM_ABSOLUTE_MIN = 0.01;
+
+/** Width kept free beside the content when the whole timeline is fitted to the view. */
+const FIT_MARGIN_PX = 100;
+
+/** Zoom at which `duration` seconds fill `viewportWidth`, within the absolute limits. */
+export function fitZoom(duration: number, viewportWidth: number): number {
+  const width = Math.max(1, viewportWidth - FIT_MARGIN_PX);
+  return Math.max(ZOOM_ABSOLUTE_MIN, Math.min(ZOOM_PRESETS.MAX, width / duration));
+}
+
+/**
+ * How far the user may zoom out: the usual floor (ZOOM_PRESETS.MIN) for short timelines, lowered for
+ * long ones until the whole timeline fits the view. A fixed floor left a long recording impossible
+ * to see in full, even with Fit timeline.
+ */
+export function zoomFloorFor(duration: number, viewportWidth: number): number {
+  if (!(duration > 0) || !(viewportWidth > 0)) return ZOOM_PRESETS.MIN;
+  return Math.min(ZOOM_PRESETS.MIN, fitZoom(duration, viewportWidth));
+}
+
 export type PlaybackState = "stopped" | "playing" | "paused";
 
 interface TimelineState {
@@ -55,6 +77,8 @@ interface TimelineState {
   scrollX: number;
   scrollY: number;
   viewportWidth: number;
+  /** Lowest zoom (pixels per second) the user can reach; see zoomFloorFor. */
+  minPixelsPerSecond: number;
   viewportHeight: number;
   trackHeight: number;
   trackHeights: Record<string, number>;
@@ -91,6 +115,8 @@ interface TimelineState {
   zoomOut: () => void;
   setZoom: (pixelsPerSecond: number) => void;
   zoomToFit: (duration: number) => void;
+  /** Lower the zoom-out limit so a timeline of `duration` seconds can fit the current viewport. */
+  updateZoomFloor: (duration: number) => void;
   resetZoom: () => void;
   setScrollX: (scrollX: number) => void;
   setScrollY: (scrollY: number) => void;
@@ -129,6 +155,7 @@ export const useTimelineStore = create<TimelineState>()(
     scrollY: 0,
 
     viewportWidth: 800,
+    minPixelsPerSecond: ZOOM_PRESETS.MIN,
     viewportHeight: 400,
     trackHeight: 62,
     trackHeights: {},
@@ -248,35 +275,41 @@ export const useTimelineStore = create<TimelineState>()(
     },
 
     zoomOut: () => {
-      const { pixelsPerSecond } = get();
-      // Scale zoom down by 1.5x but never go below min to prevent blur at extreme zoom out
-      const newZoom = Math.max(pixelsPerSecond / 1.5, ZOOM_PRESETS.MIN);
+      const { pixelsPerSecond, minPixelsPerSecond } = get();
+      // Scale zoom down by 1.5x, no further than the point where the whole timeline fits
+      const newZoom = Math.max(pixelsPerSecond / 1.5, minPixelsPerSecond);
       set({ pixelsPerSecond: newZoom });
     },
 
     setZoom: (pixelsPerSecond: number) => {
       // Clamp zoom to valid range to ensure consistent rendering and prevent sub-pixel issues
       const clampedZoom = Math.max(
-        ZOOM_PRESETS.MIN,
+        get().minPixelsPerSecond,
         Math.min(ZOOM_PRESETS.MAX, pixelsPerSecond),
       );
       set({ pixelsPerSecond: clampedZoom });
     },
 
     zoomToFit: (duration: number) => {
-      const { viewportWidth } = get();
+      const { viewportWidth, minPixelsPerSecond } = get();
       if (duration > 0) {
-        // Calculate zoom that fits entire timeline in viewport, leaving 100px margin for UI
-        // Formula: pixels_per_second = available_width / duration_seconds
-        const newZoom = Math.max(
-          ZOOM_PRESETS.MIN,
-          Math.min(ZOOM_PRESETS.MAX, (viewportWidth - 100) / duration),
-        );
+        // Fit the entire timeline in the viewport, leaving a margin for UI. A long timeline goes
+        // below the usual zoom floor, which is lowered to match so zooming back out reaches it again.
+        const newZoom = fitZoom(duration, viewportWidth);
         set({
           pixelsPerSecond: newZoom,
+          minPixelsPerSecond: Math.min(minPixelsPerSecond, newZoom),
           scrollX: 0, // Reset scroll to show beginning of timeline
         });
       }
+    },
+
+    updateZoomFloor: (duration: number) => {
+      const { viewportWidth, pixelsPerSecond, minPixelsPerSecond } = get();
+      const floor = zoomFloorFor(duration, viewportWidth);
+      if (floor === minPixelsPerSecond) return;
+      // A timeline that got shorter (or a wider view) raises the floor; keep the zoom inside it.
+      set({ minPixelsPerSecond: floor, pixelsPerSecond: Math.max(pixelsPerSecond, floor) });
     },
 
     resetZoom: () => {

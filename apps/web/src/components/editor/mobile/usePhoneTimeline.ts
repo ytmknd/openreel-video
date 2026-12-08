@@ -120,7 +120,7 @@ export function usePhoneTimeline(
       if (!initial || event.touches.length !== 2) return;
       event.preventDefault();
       const state = useTimelineStore.getState();
-      const zoom = Math.max(ZOOM_PRESETS.MIN, Math.min(ZOOM_PRESETS.MAX,
+      const zoom = Math.max(state.minPixelsPerSecond, Math.min(ZOOM_PRESETS.MAX,
         initial.zoom * distance(event.touches) / initial.distance));
       state.setZoom(zoom);
       // The playhead remains the anchor as the thumbnails spread beneath it.

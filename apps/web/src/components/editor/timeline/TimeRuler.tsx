@@ -101,7 +101,30 @@ export const TimeRuler: React.FC<TimeRulerProps> = ({
     if (safePixelsPerSecond > 20) {
       return { minor: 1, major: 5, labelEvery: 5 };
     }
-    return { minor: 5, major: 10, labelEvery: 10 };
+    if (safePixelsPerSecond >= 10) {
+      return { minor: 5, major: 10, labelEvery: 10 };
+    }
+    // Below the usual floor only long timelines fitted to the view: keep labels roughly 100 px or more
+    // apart and minor ticks at least ~20 px, in steps of whole minutes once seconds get too dense.
+    if (safePixelsPerSecond >= 4) {
+      return { minor: 5, major: 15, labelEvery: 30 };
+    }
+    if (safePixelsPerSecond >= 2) {
+      return { minor: 10, major: 30, labelEvery: 60 };
+    }
+    if (safePixelsPerSecond >= 0.8) {
+      return { minor: 30, major: 60, labelEvery: 120 };
+    }
+    if (safePixelsPerSecond >= 0.35) {
+      return { minor: 60, major: 300, labelEvery: 300 };
+    }
+    if (safePixelsPerSecond >= 0.12) {
+      return { minor: 300, major: 900, labelEvery: 900 };
+    }
+    if (safePixelsPerSecond >= 0.04) {
+      return { minor: 900, major: 1800, labelEvery: 3600 };
+    }
+    return { minor: 3600, major: 3600 * 6, labelEvery: 3600 * 6 };
   };
 
   const tickConfig = getTickConfig();

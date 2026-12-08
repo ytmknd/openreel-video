@@ -22,7 +22,8 @@ import { useUIStore, type SelectionItem } from "../../../stores/ui-store";
 const CLICK_ZOOM = 1.5;
 /** Pointer travel (px) before a Zoom-tool press becomes a range drag. */
 const DRAG_THRESHOLD = 4;
-const LIMITS = { min: ZOOM_PRESETS.MIN, max: ZOOM_PRESETS.MAX };
+/** Current zoom limits: the floor drops for long timelines so the whole sequence can fit. */
+const limits = () => ({ min: useTimelineStore.getState().minPixelsPerSecond, max: ZOOM_PRESETS.MAX });
 
 export type TimelineToolName = ReturnType<
   typeof useEditorWorkspaceStore.getState
@@ -158,12 +159,12 @@ export function useTimelineNavTools(
           Math.min(startContentX, endContentX) / pixelsPerSecond,
           Math.max(startContentX, endContentX) / pixelsPerSecond,
           el.clientWidth,
-          LIMITS,
+          limits(),
         );
         if (view) applyView(el, view);
       } else {
         const factor = input.altKey ? 1 / CLICK_ZOOM : CLICK_ZOOM;
-        const view = zoomAtPoint({ pixelsPerSecond, scrollX: el.scrollLeft || scrollX }, startX, factor, LIMITS);
+        const view = zoomAtPoint({ pixelsPerSecond, scrollX: el.scrollLeft || scrollX }, startX, factor, limits());
         if (view.pixelsPerSecond !== pixelsPerSecond) applyView(el, view);
       }
       stop();
