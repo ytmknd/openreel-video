@@ -104,6 +104,10 @@ async function waitForPoster(page: Page, ariaLabel: string, atTime?: number, def
   await expect
     .poll(
       async () => {
+        // Cards render posters only while in view, and a poster in flight is dropped when its card leaves it. The panel
+        // can still re-lay out after the scroll above (a section above the card finishing loading pushes it out of view),
+        // which leaves the card "loading" until it is scrolled back: keep it in view while waiting.
+        await canvas.scrollIntoViewIfNeeded();
         const read = await readCard(page, ariaLabel);
         if (read.state !== "poster") return false;
         if (defEndsWith !== undefined && !read.def?.endsWith(defEndsWith)) return false;
