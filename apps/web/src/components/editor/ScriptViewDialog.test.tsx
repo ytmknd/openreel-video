@@ -17,7 +17,7 @@ beforeEach(() => {
   useUIStore.setState({ exportState: { ...useUIStore.getState().exportState, isExporting: false } });
   vi.spyOn(useProjectStore.getState(), "forceSave").mockResolvedValue();
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.resetAllMocks(); vi.restoreAllMocks(); });
 async function chooseFile() {
   fireEvent.click(screen.getByRole("radio", { name: "Import" }));
   fireEvent.change(document.querySelector<HTMLInputElement>('input[type="file"]')!, {

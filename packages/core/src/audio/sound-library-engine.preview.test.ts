@@ -15,7 +15,7 @@ function createContext() {
 let context: ReturnType<typeof createContext>;
 beforeEach(() => {
   context = createContext();
-  vi.stubGlobal("AudioContext", vi.fn(() => context));
+  vi.stubGlobal("AudioContext", vi.fn(function () { return context; }));
   vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) })));
 });
 afterEach(() => { vi.unstubAllGlobals(); });

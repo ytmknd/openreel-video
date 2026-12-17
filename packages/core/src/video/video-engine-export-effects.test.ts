@@ -25,17 +25,17 @@ const mocks = vi.hoisted(() => {
     applyColorWheels,
     applyCpuGrading,
     colorGradingDispose,
-    VideoEffectsEngine: vi.fn().mockImplementation(() => ({
+    VideoEffectsEngine: vi.fn().mockImplementation(function () { return ({
       initialize: effectsInitialize,
       applyEffects: effectsApply,
       dispose: effectsDispose,
-    })),
-    ColorGradingEngine: vi.fn().mockImplementation(() => ({
+    }); }),
+    ColorGradingEngine: vi.fn().mockImplementation(function () { return ({
       initialize: colorGradingInitialize,
       applyColorWheels,
       applyCpuGrading,
       dispose: colorGradingDispose,
-    })),
+    }); }),
   };
 });
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
-const openEditorProject = vi.hoisted(() => vi.fn<[], Promise<boolean>>());
+const openEditorProject = vi.hoisted(() => vi.fn<(...args: []) => Promise<boolean>>());
 const openTimelineImport = vi.hoisted(() => vi.fn());
 
 vi.mock("../../../services/project-replacement", () => ({ openEditorProject }));

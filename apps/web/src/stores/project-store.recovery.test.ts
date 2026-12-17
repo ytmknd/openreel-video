@@ -33,7 +33,7 @@ beforeEach(() => {
   vi.spyOn(projectManager,"addToRecent").mockResolvedValue();
   vi.mocked(loadProjectMedia).mockResolvedValue([]);
 });
-afterEach(()=>{vi.restoreAllMocks();projectManager.releaseCurrentFileHandle();});
+afterEach(()=>{vi.resetAllMocks(); vi.restoreAllMocks();projectManager.releaseCurrentFileHandle();});
 
 describe("atomic autosave recovery",()=>{
   it("saves intervening edits before publishing the recovered project and resets the old view/history",async()=>{

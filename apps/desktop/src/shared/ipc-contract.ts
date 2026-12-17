@@ -137,7 +137,7 @@ export const cloudFetchArgsSchema = z.object({
   ]),
   path: z.string(),
   method: z.string().optional(),
-  headers: z.record(z.string()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
   body: z.string().optional(),
   baseUrl: z.string().optional(),
 });
@@ -305,14 +305,14 @@ export const linkedCompMessageSchema = z.discriminatedUnion("type", [
     compositionId: linkedCompId,
     baseRevision: z.number().finite(),
     label: z.string().max(200),
-    template: z.record(z.unknown()),
+    template: z.record(z.string(), z.unknown()),
   }),
   z.object({
     type: z.literal("state"),
     compositionId: linkedCompId,
     name: z.string().max(500),
     revision: z.number().finite(),
-    template: z.record(z.unknown()),
+    template: z.record(z.string(), z.unknown()),
     rejected: z.string().max(1000).optional(),
   }),
 ]);

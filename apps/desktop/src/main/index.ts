@@ -435,7 +435,7 @@ app.whenReady().then(async () => {
   handle(CHANNELS.pluginsList, z.undefined(), () => getPluginFolderStore().list());
   handle(
     CHANNELS.pluginsPut,
-    z.object({ id: z.string(), files: z.record(z.string()) }),
+    z.object({ id: z.string(), files: z.record(z.string(), z.string()) }),
     ({ id, files }) => getPluginFolderStore().put(id, files),
   );
   handle(CHANNELS.pluginsRemove, z.object({ id: z.string() }), ({ id }) => getPluginFolderStore().remove(id));

@@ -19,7 +19,7 @@ beforeEach(() => {
   projectManager.activatePickedProject({ project: original, fileHandle: originalFile });
   vi.spyOn(useProjectStore.getState(), "forceSave").mockResolvedValue();
 });
-afterEach(() => { vi.restoreAllMocks(); projectManager.releaseCurrentFileHandle(); });
+afterEach(() => { vi.resetAllMocks(); vi.restoreAllMocks(); projectManager.releaseCurrentFileHandle(); });
 
 describe("shared web/native project replacement", () => {
   it("starts the picker in the click stack, saves before replacing, then commits the chosen handle", async () => {

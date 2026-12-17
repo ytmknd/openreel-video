@@ -11,16 +11,16 @@ vi.mock("./video-effects-engine", async () => {
   const actual = await vi.importActual<typeof import("./video-effects-engine")>("./video-effects-engine");
   return {
     ...actual,
-    VideoEffectsEngine: vi.fn().mockImplementation(() => ({
+    VideoEffectsEngine: vi.fn().mockImplementation(function () { return ({
       initialize: vi.fn().mockResolvedValue(true),
       applyEffects: mocks.effectsApply,
       dispose: vi.fn(),
-    })),
+    }); }),
   };
 });
 
 vi.mock("./echo-compositor", () => ({
-  EchoCompositor: vi.fn().mockImplementation(() => ({ compose: mocks.compose, dispose: vi.fn() })),
+  EchoCompositor: vi.fn().mockImplementation(function () { return ({ compose: mocks.compose, dispose: vi.fn() }); }),
 }));
 
 let bitmapId = 0;

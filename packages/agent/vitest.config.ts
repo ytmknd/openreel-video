@@ -6,6 +6,9 @@ export default defineConfig({
     globals: true,
     environment: "node",
     include: ["src/**/*.test.ts", "src/**/*.spec.ts"],
+    // Spectral-heal registry tests are CPU-heavy and can exceed the 5s default
+    // under a parallel full run, as in apps/web and packages/core.
+    testTimeout: 30_000,
   },
   resolve: {
     alias: {

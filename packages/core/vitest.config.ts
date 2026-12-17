@@ -8,6 +8,9 @@ export default defineConfig({
     // The VR effects' CPU reference and GLSL are a lazy chunk in the app; the unit tests render them directly.
     setupFiles: ["./src/video/vr-runtime.ts"],
     include: ["src/**/*.test.ts", "src/**/*.spec.ts"],
+    // CPU-heavy tests (scene-cut, large nudge batches) take 3-4s alone and can
+    // exceed the 5s default under a parallel full run, as in apps/web.
+    testTimeout: 30_000,
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],

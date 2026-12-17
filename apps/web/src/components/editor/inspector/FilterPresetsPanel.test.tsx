@@ -54,7 +54,7 @@ async function renderPanel() {
   await screen.findByRole("button", { name: "Apply Film Noir filter preset" }, { timeout: 10_000 });
 }
 beforeEach(() => seedProject());
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.resetAllMocks(); vi.restoreAllMocks(); });
 
 describe("looks grid presentation", () => {
   it("labels the category tabs, shows no raw effect ids, and marks a look selected only once applied", async () => {

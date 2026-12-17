@@ -157,7 +157,7 @@ describe("restore", () => {
     const edited = state().project;
     useProjectStore.setState({ project: { ...edited, timeline: { ...edited.timeline, tracks: [{ ...edited.timeline.tracks[0], clips: [clip("a", 0)] }] } } });
     vi.spyOn(projectManager, "activatePickedProject").mockImplementation(() => {});
-    const loadProject = vi.fn<[Project], void>();
+    const loadProject = vi.fn<(...args: [Project]) => void>();
     useProjectStore.setState({ forceSave: async () => {}, loadProject });
 
     expect(await restoreVersionAsCopy([...backend.records.keys()][0])).toBe(true);
