@@ -11,7 +11,7 @@ describe("lazy inspector chunk retry", () => {
 
   it("fetches the chunk again the next time the panel opens after a failed import", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const importer = vi.fn<[], Promise<{ default: typeof Panel }>>()
+    const importer = vi.fn<(...args: []) => Promise<{ default: typeof Panel }>>()
       .mockRejectedValueOnce(new Error("Failed to fetch dynamically imported module"))
       .mockResolvedValue({ default: Panel });
     const Lazy = lazyWithRetry<typeof Panel>(importer, "Audio panel");
@@ -30,7 +30,7 @@ describe("lazy inspector chunk retry", () => {
 
   it("retries in place from the Retry button without remounting the inspector", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const importer = vi.fn<[], Promise<{ default: typeof Panel }>>()
+    const importer = vi.fn<(...args: []) => Promise<{ default: typeof Panel }>>()
       .mockRejectedValueOnce(new Error("offline"))
       .mockResolvedValue({ default: Panel });
     const Lazy = lazyWithRetry<typeof Panel>(importer);
@@ -43,7 +43,7 @@ describe("lazy inspector chunk retry", () => {
   });
 
   it("shares one request between callers, caches success, and clears the cache on failure", async () => {
-    const importer = vi.fn<[], Promise<{ default: typeof Panel }>>()
+    const importer = vi.fn<(...args: []) => Promise<{ default: typeof Panel }>>()
       .mockRejectedValueOnce(new Error("offline"))
       .mockResolvedValue({ default: Panel });
     const panel = retryableLazy(importer);
@@ -59,7 +59,7 @@ describe("lazy inspector chunk retry", () => {
 
   it("does not refetch in a loop while a chunk keeps failing", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const importer = vi.fn<[], Promise<{ default: typeof Panel }>>()
+    const importer = vi.fn<(...args: []) => Promise<{ default: typeof Panel }>>()
       .mockRejectedValue(new Error("offline"));
     const Lazy = lazyWithRetry<typeof Panel>(importer);
     render(<Suspense fallback={null}><Lazy name="d" /></Suspense>);

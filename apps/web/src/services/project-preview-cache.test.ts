@@ -3,7 +3,7 @@ import { beforeEach, afterEach, describe, expect, it, vi, type MockInstance } fr
 describe("composed project preview cache", () => {
   let cache: typeof import("./project-preview-cache");
   let source: HTMLCanvasElement;
-  let encode: MockInstance<Parameters<HTMLCanvasElement["toDataURL"]>, string>;
+  let encode: MockInstance<(...args: Parameters<HTMLCanvasElement["toDataURL"]>) => string>;
   beforeEach(async () => {
     vi.resetModules();
     vi.useFakeTimers();

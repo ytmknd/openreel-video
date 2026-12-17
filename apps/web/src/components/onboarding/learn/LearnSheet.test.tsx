@@ -4,9 +4,9 @@ import { useOnboardingStore } from "../../../stores/onboarding-store";
 import { useProjectStore } from "../../../stores/project-store";
 
 const practice = vi.hoisted(() => ({
-  available: vi.fn<[], Promise<boolean>>(),
-  startPractice: vi.fn<[], Promise<unknown>>(),
-  startOwn: vi.fn<[File[]], Promise<unknown>>(),
+  available: vi.fn<(...args: []) => Promise<boolean>>(),
+  startPractice: vi.fn<(...args: []) => Promise<unknown>>(),
+  startOwn: vi.fn<(...args: [File[]]) => Promise<unknown>>(),
 }));
 vi.mock("../../../services/onboarding/practice-project", () => ({
   practiceClipsAvailable: practice.available,

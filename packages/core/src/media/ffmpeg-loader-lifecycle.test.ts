@@ -11,8 +11,8 @@ const deferred = <T,>() => {
 };
 const response = (status = 200) => ({ ok: status === 200, status, arrayBuffer: async () => new ArrayBuffer(8) }) as Response;
 let fetchMock: ReturnType<typeof vi.fn>;
-let created: MockInstance<Parameters<typeof URL.createObjectURL>, ReturnType<typeof URL.createObjectURL>>;
-let revoked: MockInstance<Parameters<typeof URL.revokeObjectURL>, ReturnType<typeof URL.revokeObjectURL>>;
+let created: MockInstance<typeof URL.createObjectURL>;
+let revoked: MockInstance<typeof URL.revokeObjectURL>;
 
 beforeEach(() => {
   for (const mock of Object.values(worker)) mock.mockReset();

@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, type Mock } from "vitest";
 import { SeekAnchorIndex, type AnchorFrame } from "./seek-anchor-index";
 
-const frame = (w = 10, h = 10): AnchorFrame & { close: ReturnType<typeof vi.fn> } => ({
+const frame = (w = 10, h = 10): AnchorFrame & { close: Mock<() => void> } => ({
   width: w,
   height: h,
-  close: vi.fn(),
+  close: vi.fn<() => void>(),
 });
 
 describe("SeekAnchorIndex", () => {

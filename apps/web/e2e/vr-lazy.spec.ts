@@ -25,7 +25,9 @@ test("VR runtime is lazy: loads on first VR render and the first frame has the e
   const requested: string[] = [];
   page.on("request", (request) => {
     const url = request.url();
-    if (/\/vr-runtime-/.test(url)) requested.push(url);
+    // The heavy runtime chunk only: since Vite 6 the small loader (vr-runtime-loader.ts) is its own chunk, part of the
+    // startup graph like before, and its name must not count as the runtime.
+    if (/\/vr-runtime-(?!loader-)/.test(url)) requested.push(url);
   });
 
   await openEditor(page);

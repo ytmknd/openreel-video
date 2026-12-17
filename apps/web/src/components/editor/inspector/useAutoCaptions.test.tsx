@@ -38,7 +38,10 @@ beforeEach(() => {
   FakeWorker.instances = []; vi.stubGlobal("Worker", FakeWorker);
   seed();
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); useProjectStore.getState().actionHistory.clear(); });
+// vi.restoreAllMocks() only restores the state object a spy was installed on;
+// loadProject copies that spy into later states, and vitest 3+ reuses an existing
+// spy, so put the store's own addSubtitle back explicitly.
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); useProjectStore.setState({ addSubtitle: useProjectStore.getInitialState().addSubtitle }); useProjectStore.getState().actionHistory.clear(); });
 async function transcribe(result: ReturnType<typeof renderHook<ReturnType<typeof useAutoCaptions>, unknown>>["result"], text = "Um, hello there uh friend") {
   let pending: Promise<void>;
   act(() => { pending = result.current.handleTranscribe(); });

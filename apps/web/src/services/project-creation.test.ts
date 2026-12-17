@@ -30,7 +30,7 @@ beforeEach(() => {
   vi.spyOn(useProjectStore.getState(), "createNewProject");
 });
 afterEach(() => {
-  vi.restoreAllMocks();
+  vi.resetAllMocks(); vi.restoreAllMocks();
 });
 describe("owned atomic project creation", () => {
   it("captures the requested name and settings independently before the asynchronous save", async () => {

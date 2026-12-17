@@ -95,7 +95,7 @@ describe("StretchCache", () => {
 
   it("remembers failed keys for a while instead of re-running the stretch", async () => {
     let clock = 0;
-    const runner = vi.fn<Parameters<StretchRunner>, ReturnType<StretchRunner>>(async () => {
+    const runner = vi.fn<StretchRunner>(async () => {
       throw new Error("boom");
     });
     const cache = new StretchCache({ runner, makeBuffer, now: () => clock });

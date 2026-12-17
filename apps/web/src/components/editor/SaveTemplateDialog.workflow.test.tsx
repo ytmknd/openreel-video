@@ -40,11 +40,8 @@ vi.mock("../../utils/media-recovery", () => ({
 }));
 
 let engine: TemplateEngine;
-let getEngine: MockInstance<[], Promise<TemplateEngine>>;
-let save: MockInstance<
-  Parameters<TemplateEngine["saveTemplate"]>,
-  ReturnType<TemplateEngine["saveTemplate"]>
->;
+let getEngine: MockInstance<(...args: []) => Promise<TemplateEngine>>;
+let save: MockInstance<TemplateEngine["saveTemplate"]>;
 beforeEach(() => {
   vi.clearAllMocks();
   useEngineStore.setState({

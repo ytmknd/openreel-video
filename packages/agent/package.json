@@ -22,8 +22,9 @@
     "docs:capabilities": "tsx src/gen-docs-cli.ts"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "typescript": "^5.4.5",
-    "vitest": "^1.6.0"
+    "vitest": "^4.1.11"
   },
   "dependencies": {
     "@openreel/core": "workspace:*",

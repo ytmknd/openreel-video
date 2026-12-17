@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { planAddRackPlugin, planKeyframeRackParameter, rackStemTrackId, type AudioBus, type AudioPluginRack, type Project, type RackStemResult, type Track } from "@openreel/core";
 
-const resolve = vi.fn<[Project, { preview?: boolean }], Promise<Map<string, RackStemResult>>>();
+const resolve = vi.fn<(...args: [Project, { preview?: boolean }]) => Promise<Map<string, RackStemResult>>>();
 vi.mock("@openreel/core", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@openreel/core")>()),
   getAudioEngine: () => ({ isInitialized: () => true, initialize: async () => undefined, resolvePluginRackStems: resolve }),
