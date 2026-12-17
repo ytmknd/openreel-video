@@ -60,6 +60,9 @@ export default defineConfig({
     conditions: ["onnxruntime-web-use-extern-wasm"],
     dedupe: ["react", "react-dom"],
     alias: {
+      // transformers.js imports onnxruntime-web/webgpu, which since onnxruntime-web 1.2x loads the asyncify WASM build; the
+      // default entry is the JSEP build (WebGPU and the CPU "wasm" provider) that ort/ ships for every ONNX user. Keep one runtime.
+      "onnxruntime-web/webgpu": "onnxruntime-web",
       ...(isDesktop ? { "./lazy-tool-groups": path.resolve(__dirname, "../../packages/agent/src/tool-groups.desktop.ts") } : {}),
       // Profiling aid (perf-harness): React's profiling renderer populates fiber.actualDuration.
       ...(process.env.OPENREEL_REACT_PROFILING === "1"

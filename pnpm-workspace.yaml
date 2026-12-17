@@ -4,6 +4,11 @@ packages:
 patchedDependencies:
   "@ffmpeg/core-mt@0.12.6": "patches/@ffmpeg__core-mt@0.12.6.patch"
   "@ffmpeg/core@0.12.6": "patches/@ffmpeg__core@0.12.6.patch"
+# transformers.js 4 imports onnxruntime-common (Tensor) without declaring it; give it the version its onnxruntime-web uses.
+packageExtensions:
+  "@huggingface/transformers@4":
+    dependencies:
+      onnxruntime-common: 1.31.0-dev.20260911-2a43ec07e
 onlyBuiltDependencies:
   - electron
 ignoredBuiltDependencies:
