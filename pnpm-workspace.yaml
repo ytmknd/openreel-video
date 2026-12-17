@@ -9,6 +9,7 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - "@astryxdesign/cli"
   - core-js
+  - electron-winstaller
   - esbuild
   - onnxruntime-node
   - protobufjs
@@ -18,6 +19,7 @@ allowBuilds:
   '@astryxdesign/cli': false
   core-js: false
   electron: true
+  electron-winstaller: false
   esbuild: false
   onnxruntime-node: false
   protobufjs: false
