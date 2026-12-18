@@ -43,7 +43,7 @@ node apps/desktop/scripts/fetch-ffmpeg.mjs --all       # every slot
 which is present in this machine's keychain. For CI, install the same Developer ID
 cert via `CSC_LINK` (base64/path to a `.p12`) + `CSC_KEY_PASSWORD`.
 
-**Notarization** — `mac.notarize.teamId: 864H636QW4` is set; `notarytool` is
+**Notarization** — `mac.notarize: true` is set (the Team ID comes from `APPLE_TEAM_ID`, 864H636QW4); `notarytool` is
 installed (Xcode). Provide credentials ONE of two ways:
 
 ```bash
@@ -64,7 +64,7 @@ export APPLE_API_KEY_ID="XXXXXXXXXX"
 export APPLE_API_ISSUER="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 
-Then `pnpm dist` signs with the Developer ID, staples the notarization ticket, and produces a Gatekeeper-passing dmg/zip. Without credentials, `pnpm dist` fails on the notarize step (use `pnpm pack` for unsigned local builds).
+Then `pnpm dist` signs with the Developer ID, staples the notarization ticket, and produces a Gatekeeper-passing dmg/zip. Without credentials, electron-builder logs "skipped macOS notarization" and the result does not pass Gatekeeper (use `pnpm pack` for unsigned local builds).
 
 ---
 

@@ -56,8 +56,6 @@ async function loadDefaultSession(
 ): Promise<{ runtime: VadRuntimeLike; session: VadSessionLike }> {
   if (!defaultSessionPromise) {
     defaultSessionPromise = (async () => {
-      // @ts-expect-error onnxruntime-web 1.21 ships types but omits them from its
-      // package exports map; Vite still resolves and bundles the ESM entry.
       const runtime = (await import("onnxruntime-web")) as unknown as VadRuntimeLike;
       if (runtime.env) {
         if (sileroWasmPaths) runtime.env.wasm.wasmPaths = sileroWasmPaths;

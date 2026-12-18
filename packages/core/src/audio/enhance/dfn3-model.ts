@@ -51,7 +51,6 @@ async function loadBytes(source: Dfn3ModelSource, file: string): Promise<Uint8Ar
 export async function createDfn3Inference(source: Dfn3ModelSource): Promise<Dfn3Inference> {
   const runtime = (source.runtime ??
     // The one runtime the app ships (the JSEP build every ONNX feature shares); its CPU "wasm" provider runs these graphs.
-    // @ts-expect-error onnxruntime-web ships types but omits them from its package exports map.
     (await import("onnxruntime-web"))) as RuntimeLike;
   runtime.env.wasm.numThreads = source.numThreads ?? 1;
   if (source.wasmPaths) runtime.env.wasm.wasmPaths = source.wasmPaths;
