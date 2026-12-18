@@ -2,11 +2,13 @@
 
 **[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)**
 
-> **The open source CapCut alternative. Professional video editing in your browser. No uploads. No installs. 100% open source.**
+> **Open-source video editing for desktop computers and desktop browsers.**
 
 OpenReel Video is a fully-featured browser-based video editor that runs entirely client-side. Built with React, TypeScript, WebCodecs, and WebGPU for professional-grade video editing without the need for expensive software or cloud processing.
 
 **[Open the editor](https://openreel-3pq.pages.dev/)** | **[GitHub Pages version](https://ytmknd.github.io/openreel-video/)** | **[Desktop downloads](https://github.com/Augani/openreel-video/releases/latest)** | **[Android APK](https://github.com/Augani/openreel-video/releases/tag/android-v1.0.19)** | **[Documentation](CONTRIBUTING.md)** | **[Discussions](https://github.com/Augani/openreel-video/discussions)** | **[Twitter](https://x.com/python_xi)**
+
+On a Mac, check **Apple menu → About This Mac** before downloading. Choose the **arm64.dmg** installer for Apple silicon (M-series) or **x64.dmg** for an Intel processor. Running the Intel build on Apple silicon can make startup and timeline editing much slower.
 
 While we sort out the OpenReel domain, please use the [Cloudflare editor](https://openreel-3pq.pages.dev/), the [OpenReel website on Cloudflare](https://open-reel.niiyeboah1996.workers.dev/), and [GitHub Releases for macOS, Windows, and Linux downloads](https://github.com/Augani/openreel-video/releases/latest).
 
@@ -16,9 +18,15 @@ Choose the editor language in **Project settings → Editor → Language**. Czec
 
 ---
 
+## OpenReel 2.0
+
+[Review the editing workflows](docs/releases/v2.0.0.md) or [connect an agent](docs/AGENT-GUIDE.md). Ask the assistant to check cuts, compare frames, add picture-in-picture and build animated effects. Use [compact MCP](docs/MCP-SETUP.md#compact-mode) for a client with a small context window.
+
+On mobile, get OpenReel Video for [iPhone](https://apps.apple.com/app/openreel-video/id6770714857) or [Android](https://play.google.com/store/apps/details?id=com.pythonxi.openreelvideo).
+
 ## Why OpenReel?
 
-- **100% Client-Side** - Your videos never leave your device. No uploads, no cloud processing, complete privacy.
+- **Local editing** - Standard editing runs on your device. Optional AI chat sends instructions, edit metadata and requested preview frames to your chosen endpoint. You can disable frame sharing.
 - **No Installation** - Works in Chrome/Edge. Just open and start editing.
 - **Professional Features** - Multi-track timeline, keyframe animations, color grading, audio effects, and more.
 - **GPU Accelerated** - WebGPU and WebCodecs for smooth 4K editing and fast exports.
