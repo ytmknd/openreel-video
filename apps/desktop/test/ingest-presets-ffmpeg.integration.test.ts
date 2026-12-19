@@ -23,7 +23,9 @@ const probe = (file: string): Stream[] =>
   JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,codec_name,profile,width,height,r_frame_rate,pix_fmt,sample_rate", "-of", "json", file]).toString()).streams;
 const video = (file: string): Stream => probe(file).find((s) => s.codec_type === "video")!;
 
-describe.skipIf(!have)("ingest presets produce real files with ffmpeg", () => {
+// Every test here runs real ffmpeg encodes back to back, and a busy CI runner can take several
+// times longer than a laptop: vitest's 5 s default cut the built-in presets test off at 5.2 s.
+describe.skipIf(!have)("ingest presets produce real files with ffmpeg", { timeout: 60_000 }, () => {
   const dir = mkdtempSync(join(tmpdir(), "openreel-ingest-presets-"));
   const src = join(dir, "src.mp4");
   beforeAll(() => {
@@ -89,12 +91,13 @@ describe.skipIf(!have)("ingest presets produce real files with ffmpeg", () => {
     expect(video(twin).height).toBe(360);
   });
 
-  it("the built-in presets each build a file of their codec", () => {
-    for (const preset of BUILTIN_INGEST_PRESETS.filter((p) => !p.profile.burnIn)) {
+  // One test per preset, so each encode has its own time budget and a failure names the preset.
+  for (const preset of BUILTIN_INGEST_PRESETS.filter((p) => !p.profile.burnIn)) {
+    it(`the built-in preset ${preset.id} builds a file of its codec`, () => {
       const v = video(make(`b-${preset.id}`, preset.profile));
       expect(v.codec_name).toBe(preset.profile.codec === "h264" ? "h264" : preset.profile.codec.startsWith("prores") ? "prores" : "dnxhd");
-    }
-  });
+    });
+  }
 
   describe.skipIf(!hasDrawtext || !font)("burn-in (needs a drawtext build and an installed font)", () => {
     // The first frame as raw bytes: any burned-in text changes them.
