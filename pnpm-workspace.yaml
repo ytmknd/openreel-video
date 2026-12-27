@@ -4,6 +4,23 @@ packages:
 patchedDependencies:
   "@ffmpeg/core-mt@0.12.6": "patches/@ffmpeg__core-mt@0.12.6.patch"
   "@ffmpeg/core@0.12.6": "patches/@ffmpeg__core@0.12.6.patch"
+# Security fixes for transitive dependencies whose parents pin a vulnerable range, so Dependabot cannot
+# raise them itself (its security update jobs fail with security_update_not_possible). Each selector
+# only matches the vulnerable versions.
+overrides:
+  # node-tar path traversal, PAX header and DoS advisories, fixed in 8.0.2 (app-builder-lib, node-gyp).
+  "tar@<8.0.2": "^8.0.2"
+  # node-semver ReDoS in range parsing (GHSA-rfgr-cjwv-66j6).
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  # minimatch globparts DoS and escape() mismatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4).
+  "minimatch@>=7.0.0 <11.0.8": "^11.0.8"
+  # esbuild dev server file read on Windows (GHSA-g7r4-m6w7-qqqr), via tsup.
+  "esbuild@>=0.27.3 <0.28.1": "^0.28.1"
+  # zod memory exhaustion on oversized collections (GHSA-mrhx-c7xc-m3w5). @imgly/background-removal
+  # bundles its own zod 3 at runtime and only takes types from this package.
+  "zod@<4.6.6": "^4.6.7"
+  # parse5 surrogate-pair DoS (GHSA-wp8c-jm64-5g84), via jsdom (tests only).
+  "parse5@>=7.0.0 <8.1.1": "^8.1.1"
 # transformers.js 4 imports onnxruntime-common (Tensor) without declaring it; give it the version its onnxruntime-web uses.
 packageExtensions:
   "@huggingface/transformers@4":

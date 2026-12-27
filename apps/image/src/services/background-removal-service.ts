@@ -53,7 +53,8 @@ export class BackgroundRemovalService {
     onProgress?.(10);
 
     const config: Config = {
-      progress: (_key, current, total) => {
+      // Typed here: the package declares this callback with zod 3 schema types, which the workspace's zod 4 cannot infer.
+      progress: (_key: string, current: number, total: number) => {
         const baseProgress = 10;
         const progressRange = 80;
         const segmentProgress = (current / total) * progressRange;
