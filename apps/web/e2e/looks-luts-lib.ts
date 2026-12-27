@@ -203,6 +203,9 @@ export async function openRealFootage(page: Page, file = REAL_FOOTAGE): Promise<
   await page.getByRole("button", { name: `Media actions for ${basename(file)}` }).click();
   await page.getByRole("menuitem", { name: "Add to timeline" }).click();
   await page.getByRole("button", { name: "Match Video" }).click({ timeout: 8_000 }).catch(() => undefined);
+  // The dialog fades out after the click; until it is gone its backdrop takes the next click, so a clip
+  // clicked straight away is never selected (seen on CI: the inspector then never shows the Color tab).
+  await expect(page.getByRole("dialog").filter({ hasText: "Match Video Dimensions?" })).toHaveCount(0, { timeout: 10_000 });
   await expect.poll(async () => clipsOf(await readState(page), "Main").length, { timeout: 30_000 }).toBe(1);
   const [clip] = clipsOf(await readState(page), "Main");
   return clip;
