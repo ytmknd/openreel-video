@@ -1,0 +1,50 @@
+name: Retry macOS jobs that never got a runner
+
+# GitHub sometimes has no hosted macOS (arm64) runner free. The job then sits in the queue and is
+# cancelled with "The job was not acquired by Runner of type hosted even after multiple attempts",
+# without running a single step. That is a capacity problem, not a test result, so this workflow
+# re-runs the failed jobs of that run once. A second miss is left as it is, and any other failure
+# (a real test failure, a timeout after steps ran) is never re-run.
+
+on:
+  workflow_run:
+    workflows: ["Perf Gate", "Desktop Readiness"]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    name: Re-run once if a macOS job got no runner
+    if: >-
+      github.event.workflow_run.run_attempt == 1 &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look for jobs that were never picked up, and re-run them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          # Jobs that failed or were cancelled before any step ran.
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | select((.steps // []) | length == 0) | .id')
+          unacquired=0
+          for job in $jobs; do
+            if gh api "repos/$REPO/check-runs/$job/annotations" --jq '.[].message' \
+                 | grep -q "was not acquired by Runner"; then
+              echo "Job $job never got a runner."
+              unacquired=1
+            fi
+          done
+          if [ "$unacquired" -eq 1 ]; then
+            echo "Re-running the failed jobs of run $RUN_ID once."
+            gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          else
+            echo "No job was left without a runner; nothing to re-run."
+          fi
