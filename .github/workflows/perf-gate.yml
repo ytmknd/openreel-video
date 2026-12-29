@@ -41,7 +41,10 @@ jobs:
   desktop-budget:
     name: Desktop perf budgets (macOS)
     runs-on: macos-15
-    timeout-minutes: 45
+    # One harness run (cold start, traces, import, playback, 4K, bench) takes 8-10 minutes on a hosted
+    # macos-15 runner, and the build before it about 5. With the default 5 runs, 45 minutes cut the
+    # 5th run off (2026-12-21). 75 leaves room for 5 runs; lower it again if the default drops to 3.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
